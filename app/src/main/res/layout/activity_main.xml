@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:padding="@dimen/margin_medium"
+    tools:context=".MainActivity">
+
+    <!-- Вертикальная Guideline на 50% ширины -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <!-- Заголовок -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/title_main"
+        android:textSize="@dimen/text_title"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Иллюстрация: fitStart, кликабельная -->
+    <ImageView
+        android:id="@+id/ivIllustration"
+        android:layout_width="@dimen/image_size"
+        android:layout_height="@dimen/image_size"
+        android:src="@drawable/ic_shopping"
+        android:scaleType="fitStart"
+        android:contentDescription="@string/content_desc_main_image"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/margin_medium" />
+
+    <!-- Подпись "Товар" слева от Guideline -->
+    <TextView
+        android:id="@+id/tvLabelProduct"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/label_product"
+        android:textSize="@dimen/text_label"
+        android:textColor="@color/text_primary"
+        app:layout_constraintTop_toBottomOf="@id/ivIllustration"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/guideline"
+        android:layout_marginTop="@dimen/margin_medium" />
+
+    <!-- Поле ввода товара справа от Guideline -->
+    <EditText
+        android:id="@+id/etProduct"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_product"
+        android:inputType="text"
+        android:textSize="@dimen/text_label"
+        app:layout_constraintTop_toTopOf="@id/tvLabelProduct"
+        app:layout_constraintStart_toEndOf="@id/guideline"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Подпись "Количество" -->
+    <TextView
+        android:id="@+id/tvLabelQuantity"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/label_quantity"
+        android:textSize="@dimen/text_label"
+        android:textColor="@color/text_primary"
+        app:layout_constraintTop_toBottomOf="@id/etProduct"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/guideline"
+        android:layout_marginTop="@dimen/margin_medium" />
+
+    <!-- Поле ввода количества -->
+    <EditText
+        android:id="@+id/etQuantity"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_quantity"
+        android:inputType="number"
+        android:textSize="@dimen/text_label"
+        app:layout_constraintTop_toTopOf="@id/tvLabelQuantity"
+        app:layout_constraintStart_toEndOf="@id/guideline"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Подпись "Цена" -->
+    <TextView
+        android:id="@+id/tvLabelPrice"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/label_price"
+        android:textSize="@dimen/text_label"
+        android:textColor="@color/text_primary"
+        app:layout_constraintTop_toBottomOf="@id/etQuantity"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/guideline"
+        android:layout_marginTop="@dimen/margin_medium" />
+
+    <!-- Поле ввода цены -->
+    <EditText
+        android:id="@+id/etPrice"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_price"
+        android:inputType="numberDecimal"
+        android:textSize="@dimen/text_label"
+        app:layout_constraintTop_toTopOf="@id/tvLabelPrice"
+        app:layout_constraintStart_toEndOf="@id/guideline"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- TextView для результата -->
+    <TextView
+        android:id="@+id/tvResult"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/result_empty"
+        android:textSize="@dimen/text_result"
+        android:textColor="@color/primary_dark"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/etPrice"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/margin_large" />
+
+    <!-- Кнопка "Рассчитать": android:onClick -->
+    <Button
+        android:id="@+id/btnCalculate"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height"
+        android:text="@string/btn_calculate"
+        android:textColor="@color/button_text"
+        android:background="@drawable/btn_selector"
+        android:onClick="onCalculateClick"
+        app:layout_constraintTop_toBottomOf="@id/tvResult"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/guideline"
+        android:layout_marginTop="@dimen/margin_large" />
+
+    <!-- Кнопка "Далее": android:onClick -->
+    <Button
+        android:id="@+id/btnNext"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height"
+        android:text="@string/btn_next"
+        android:textColor="@color/button_text"
+        android:background="@drawable/btn_selector"
+        android:onClick="onNextClick"
+        app:layout_constraintTop_toTopOf="@id/btnCalculate"
+        app:layout_constraintStart_toEndOf="@id/guideline"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

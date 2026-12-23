@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/secondRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:padding="@dimen/margin_medium"
+    tools:context=".SecondActivity">
+
+    <!-- Заголовок -->
+    <TextView
+        android:id="@+id/tvSecondTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/second_title"
+        android:textSize="@dimen/text_title"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ImageView: centerCrop -->
+    <ImageView
+        android:id="@+id/ivConfirm"
+        android:layout_width="@dimen/image_size"
+        android:layout_height="@dimen/image_size"
+        android:src="@drawable/ic_confirm"
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/content_desc_second_image"
+        app:layout_constraintTop_toBottomOf="@id/tvSecondTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/margin_medium" />
+
+    <!-- Товар -->
+    <TextView
+        android:id="@+id/tvProduct"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/text_result"
+        android:textColor="@color/text_primary"
+        app:layout_constraintTop_toBottomOf="@id/ivConfirm"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/margin_large" />
+
+    <!-- Стоимость -->
+    <TextView
+        android:id="@+id/tvCost"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/text_result"
+        android:textColor="@color/primary_dark"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/tvProduct"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/margin_small" />
+
+    <!-- Кнопка "Подтвердить" -->
+    <Button
+        android:id="@+id/btnConfirm"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height"
+        android:text="@string/btn_confirm"
+        android:textColor="@color/button_text"
+        android:background="@drawable/btn_selector"
+        app:layout_constraintTop_toBottomOf="@id/tvCost"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/margin_large" />
+
+    <!-- Кнопка "Назад" -->
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height"
+        android:text="@string/btn_back"
+        android:textColor="@color/button_text"
+        android:background="@drawable/btn_selector"
+        app:layout_constraintTop_toBottomOf="@id/btnConfirm"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/margin_medium" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

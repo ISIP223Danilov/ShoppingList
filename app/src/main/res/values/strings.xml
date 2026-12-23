@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Список покупок</string>
+    <string name="title_main">Позиция списка покупок</string>
+    <string name="label_product">Товар:</string>
+    <string name="label_quantity">Количество:</string>
+    <string name="label_price">Цена за штуку:</string>
+    <string name="hint_product">Например: Молоко</string>
+    <string name="hint_quantity">Целое число ≥ 1</string>
+    <string name="hint_price">Например: 89.50</string>
+    <string name="btn_calculate">Рассчитать</string>
+    <string name="btn_next">Далее</string>
+    <string name="btn_back">Назад</string>
+    <string name="btn_confirm">Подтвердить</string>
+    <string name="result_format">Стоимость: %.2f ₽</string>
+    <string name="result_empty">Здесь появится результат</string>
+    <string name="error_empty_product">Введите название товара</string>
+    <string name="error_empty_quantity">Введите количество</string>
+    <string name="error_empty_price">Введите цену</string>
+    <string name="error_quantity_invalid">Количество должно быть целым числом ≥ 1</string>
+    <string name="error_price_invalid">Цена должна быть числом > 0</string>
+    <string name="hint_image_click">Заполните все поля: товар, количество (целое ≥ 1), цена</string>
+    <string name="second_title">Подтверждение покупки</string>
+    <string name="second_product_format">Товар: %s</string>
+    <string name="second_cost_format">Стоимость: %.2f ₽</string>
+    <string name="second_confirmed">Покупка подтверждена</string>
+    <string name="content_desc_main_image">Иллюстрация списка покупок</string>
+    <string name="content_desc_second_image">Значок подтверждения</string>
+    <string name="snackbar_result">Результат показан на экране</string>
+</resources>
